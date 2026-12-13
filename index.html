@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210b17">
+<title>إلى ندى ❤️ من محمد</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at top, #702a49, transparent 55%),
+        linear-gradient(145deg, #160911, #310e20, #170812);
+    overflow-x: hidden;
+}
+
+.cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1s ease;
+}
+
+.small-title {
+    color: #f2c6d6;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.cover h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    margin: 0 0 12px;
+}
+
+.cover p {
+    color: #eac5d4;
+    margin-bottom: 30px;
+}
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    background: #a83e64;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 20px 60px #0008;
+    margin: 35px 0;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 100px solid #d66d91;
+    transform-origin: top;
+    transition: .8s;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "❤️";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope-text {
+    position: absolute;
+    top: 115px;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+}
+
+.open-btn {
+    border: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #f4c5d6, #c45b80);
+    color: #310e20;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.open-btn:active {
+    transform: scale(.96);
+}
+
+.letter {
+    display: none;
+    max-width: 760px;
+    margin: auto;
+    padding: 35px 22px 70px;
+    animation: appear 1.4s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-card {
+    background: #fff8f5;
+    color: #492337;
+    border-radius: 22px;
+    padding: 30px 25px;
+    box-shadow: 0 20px 70px #0006;
+    border: 1px solid #f3c5d5;
+}
+
+.letter-card h2 {
+    text-align: center;
+    color: #a83e64;
+    font-size: 30px;
+}
+
+.names {
+    text-align: center;
+    color: #b45b7c;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.message {
+    font-family: 'Amiri', serif;
+    font-size: 21px;
+    line-height: 2.1;
+    white-space: pre-line;
+}
+
+.music {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 18px;
+    background: #f8e5ec;
+    color: #492337;
+    text-align: center;
+}
+
+.music h3 {
+    margin: 0;
+    color: #9b3d61;
+    font-size: 24px;
+}
+
+.music p {
+    color: #75445a;
+}
+
+.music-status {
+    font-size: 13px;
+    color: #75445a;
+    margin-top: 12px;
+}
+
+/* مشغل الصوت مخفي لكن موجود */
+audio {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0.01;
+    pointer-events: none;
+    bottom: 0;
+    left: 0;
+}
+
+.promise {
+    text-align: center;
+    margin-top: 35px;
+    padding: 25px;
+    border: 1px solid #d88aa6;
+    border-radius: 20px;
+    background: #ffffff0b;
+}
+
+.promise h2 {
+    color: #f2bfd2;
+}
+
+.promise p {
+    line-height: 2;
+    color: #f8e1eb;
+}
+
+.final-message {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+    color: #ffdce8;
+    font-size: 25px;
+    line-height: 2;
+    animation: appear 1.5s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #f4a8c4;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: .8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 500px) {
+    .letter-card {
+        padding: 25px 18px;
+    }
+
+    .message {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="cover" id="cover">
+
+    <div class="small-title">
+        A SPECIAL SURPRISE FOR YOU
+    </div>
+
+    <h1>ندى ❤️ محمد</h1>
+
+    <p>
+        في رسالة صغيرة، جواها كلام كبير من قلبي ليكي...
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-text">
+            رسالة ليكي يا ندى
+        </div>
+    </div>
+
+    <button class="open-btn" onclick="openLetter()">
+        افتحي رسالتك ❤️
+    </button>
+
+</section>
+
+<main class="letter" id="letter">
+
+    <div class="letter-card">
+
+        <h2>إلى حبيبتي ندى ❤️</h2>
+
+        <div class="names">
+            من محمد بكل الحب
+        </div>
+
+        <div class="message">
+يا ندى، ❤️
+
+أنا مش عارف أبدأ كلامي منين، بس عايزك تعرفي إنك من أجمل الحاجات اللي حصلت في حياتي.
+
+رسالتك وصوتك في عيد ميلادي فرّحوني بطريقة مش هقدر أوصفهالك. يمكن بالنسبة ليكي كانت مجرد رسالة، لكن بالنسبة ليا كانت حاجة غالية جدًا، وفضلت أسمعها وأبتسم من قلبي.
+
+أنا بحبك، وبحب وجودك في حياتي، وبحب كل التفاصيل الصغيرة اللي بتجمعنا. بحب اهتمامك بيا، وصبرك عليا، ووقفتك جنبي، خصوصًا في الأوقات اللي بكون فيها مضغوط أو مشغول بامتحاناتي ودراستي.
+
+عارفة؟ وجودك جنبي بيفرق معايا أكتر مما تتخيلي. حتى لو مش دايمًا بعرف أعبّر عن اللي جوايا، ده مش معناه إنك مش في بالي. إنتِ دايمًا في قلبي.
+
+أنا مستني اليوم اللي أشوفك فيه، وأكون معاكي، ونعمل ذكريات حلوة سوا. ونخرج ونضحك ونعوض كل الوقت اللي بعدنا فيه عن بعض.
+
+ووعد مني ليكي إني هفضل أحاول وأتعب عشان أحقق اللي نفسي فيه، وعشان ييجي اليوم اللي أقدر أكون فيه جنبك رسمي، وأتقدم ليكي، ونبدأ حياتنا سوا.
+
+أنا مش بوعدك إن الحياة هتكون من غير مشاكل، لكن بوعدك إني هحاول أكون سند ليكي، وأسمعك، وأفهمك، وأفضل متمسك بيكي.
+
+شكرًا إنك في حياتي يا ندى، وشكرًا على كل لحظة حلوة بتديهالي.
+
+بحبك، ومهما كتبت مش هقدر أوصف مكانتك عندي.
+
+من محمد ❤️
+        </div>
+
+    </div>
+
+    <div class="music">
+
+        <h3>طيب بحبك ❤️</h3>
+
+        <p>حمو الموشدي</p>
+
+        <div class="music-status" id="musicStatus">
+            🎵 أغنيتنا شغالة مخصوص ليكي
+        </div>
+
+    </div>
+
+    <div class="promise">
+
+        <h2>وعد مني ليكي ❤️</h2>
+
+        <p>
+            نفسي اليوم اللي أكون فيه جنبك يبقى أقرب مما إحنا متخيلين.
+            نفسي أجي أخدك ونخرج ونضحك، وأشوف الفرحة في عينيكي.
+            والأهم من كل ده، نفسي أكون الشخص اللي تكملي معاه عمرك.
+        </p>
+
+        <button class="open-btn" onclick="showFinal()">
+            عندي ليكي كلمة أخيرة ❤️
+        </button>
+
+        <div class="final-message" id="finalMessage">
+            ندى ومحمد ❤️<br>
+            حكاية نفسي تكمل العمر كله.<br>
+            بحبك يا أجمل حاجة في حياتي.
+        </div>
+
+    </div>
+
+</main>
+
+<!-- ملف الأغنية على GitHub Pages -->
+<audio
+    id="song"
+    preload="auto"
+    loop
+    playsinline
+    webkit-playsinline
+>
+    <source
+        src="https://unkown123-ai.github.io/NADA-/song.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+<script>
+
+let opened = false;
+
+const song = document.getElementById("song");
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    // فتح الظرف
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    // محاولة تشغيل الأغنية من نفس ضغطة المستخدم
+    song.volume = 1;
+
+    const playPromise = song.play();
+
+    if (playPromise !== undefined) {
+
+        playPromise
+            .then(() => {
+
+                document.getElementById("musicStatus")
+                    .textContent =
+                    "الأغنية شغالة مخصوص ليكي يا ندى ❤️🎵";
+
+            })
+            .catch((error) => {
+
+                console.log("Audio playback error:", error);
+
+                document.getElementById("musicStatus")
+                    .textContent =
+                    "المتصفح منع التشغيل التلقائي. اضغطي تشغيل لو لزم الأمر ❤️";
+
+            });
+    }
+
+    // إظهار الرسالة
+    setTimeout(() => {
+
+        document.getElementById("cover").style.display = "none";
+
+        document.getElementById("letter").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 900);
+}
+
+function showFinal() {
+
+    document.getElementById("finalMessage")
+        .style.display = "block";
+
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 650);
+
+</script>
+
+</body>
+</html>
